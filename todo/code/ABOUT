@@ -1,2 +1,2 @@
 This file exists to enable tracking on this folder in Git. 
-This folder should be filled with code to be run by the Node Docker container. 
+This folder contains the client and server directories for a full-stack docker-compose.
