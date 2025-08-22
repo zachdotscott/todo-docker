@@ -1,0 +1,5 @@
+mariadb/dbdata/*
+!mariadb/dbdata/ABOUT
+
+todo/code/*
+!todo/code/ABOUT

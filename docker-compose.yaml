@@ -1,0 +1,47 @@
+services:
+  todo:
+    container_name: "todo"
+    build:
+      context: ./todo
+      dockerfile: Dockerfile
+    ports:
+      - "1200:1200"
+    environment:
+      DB_TYPE: "mariadb"
+      DB_HOST: "mariadb"
+      DB_NAME: "todo"
+      DB_USER: "augustus"
+      DB_PASSWORD: "vergil"
+      CHOKIDAR_USEPOLLING: true
+    tty: true
+    depends_on:
+      - mariadb
+    # user: "node"
+    volumes:
+      - ./todo/code:/app
+      #- ./todo/code:/home/node/app
+      #- /home/node/app/node_modules
+
+  mariadb:
+    container_name: "todo_db"
+    build:
+      context: ./mariadb
+      dockerfile: Dockerfile
+    environment:
+      MYSQL_DATABASE: "todo"
+      MYSQL_USER: "augustus"
+      MYSQL_PASSWORD: "vergil"
+      MYSQL_ROOT_PASSWORD: "root_password"
+    volumes:
+      - ./mariadb/dbdata:/var/lib/mysql
+
+  phpmyadmin:
+    container_name: "todo_phpmyadmin"
+    depends_on:
+      - mariadb
+    image: phpmyadmin
+    ports:
+      - "1202:80"
+    environment:
+      PMA_HOST: mariadb
+      MYSQL_ROOT_PASSWORD: root_password
