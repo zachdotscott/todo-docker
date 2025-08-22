@@ -1,0 +1,9 @@
+FROM node:current AS back
+WORKDIR /app
+RUN apt update -y && apt upgrade -y
+RUN apt install -y default-mysql-client
+COPY ./code/server/package*.json .
+RUN npm install
+# COPY ./code .
+EXPOSE 1300
+CMD ["npm", "run", "dev"]

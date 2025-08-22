@@ -1,0 +1,9 @@
+# installs
+# RUN apt update && apt update
+# RUN apt install -y default-mysql-client nano
+FROM node:current AS front
+WORKDIR /app
+COPY ./code/client/package*.json .
+RUN npm install
+EXPOSE 1200
+CMD ["npm", "run", "dev"]
