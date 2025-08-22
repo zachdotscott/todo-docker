@@ -2,8 +2,4 @@ mariadb/dbdata/*
 !mariadb/dbdata/ABOUT
 
 todo/code/*
-todo/code/server/*
-todo/code/client/*
 !todo/code/ABOUT
-!todo/code/server/ABOUT
-!todo/code/client/ABOUT
