@@ -6,6 +6,7 @@ services:
       dockerfile: Dockerfile
     ports:
       - "1200:1200"
+      - "1300:1300"
     environment:
       DB_TYPE: "mariadb"
       DB_HOST: "mariadb"
